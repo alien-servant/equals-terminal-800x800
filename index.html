@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>= Virtual Terminal — 800 x 800</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>= Virtual Terminal</h1>
+  <p>800 x 800 pixels &middot; 640,000 pixels &middot; the = language controls the pixels, one after another.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Counter</h2>
+    <p id="yenLine">&yen;01 = 01 &times; 1223059046400000000000</p>
+    <p id="countLine">Count: 1223059046400000000000</p>
+    <p class="honest">The &yen; number rises by a browser display tick of 1,000,000 per second from the last shared sync in state.json. That tick is a display tick, not a measured machine speed. The counter starts at the skip number, past every pixel working by itself.</p>
+    <button type="button" id="pauseBtn">Pause &yen;01 tick</button>
+    <button type="button" id="stepBtn">Step +1,000,000</button>
+    <label>Draw a number:
+      <input type="text" id="drawInput" size="26" placeholder="1223059046400000000000">
+    </label>
+    <button type="button" id="drawBtn">Draw that number</button>
+  </section>
+
+  <section class="panel">
+    <h2>Screen — 800 x 800</h2>
+    <canvas id="screen" width="800" height="800"></canvas>
+    <p id="pixelInfo">Pixel 0</p>
+    <p class="honest">Click the screen to move the cursor to that pixel. The screen is drawn in slices so the page stays usable. Colors are flat 2016-phone style: full 24-bit color averaged with the detail entries, no glow.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Zoomed viewport</h2>
+    <label>Left x: <input type="number" id="vx" value="0" min="0" max="900"></label>
+    <label>Top y: <input type="number" id="vy" value="0" min="0" max="720"></label>
+    <button type="button" id="viewportBtn">Show 100 x 80 area at 4x</button>
+    <canvas id="viewport" width="400" height="320"></canvas>
+  </section>
+
+  <section class="panel">
+    <h2>= controls</h2>
+    <p>Type a = line and press Enter or Run. Examples: <code>=01</code> sets the cursor pixel to combination 0. <code>=0101</code> sets it to combination 1. <code>=run 10</code> sets 10 pixels one after another. <code>=pixel 500</code> moves the cursor. <code>=color 255</code> sets the color part. <code>=texture 5</code> sets the first detail part. <code>=set 500 255 5</code> sets pixel, color, texture. <code>=clear</code> resets the screen. <code>=call</code> sends one real web packet to the IP below.</p>
+    <label>= line:
+      <input type="text" id="eqInput" size="40" placeholder="=01">
+    </label>
+    <button type="button" class="primary" id="runEq">Run = line</button>
+    <p id="toneLine">Tone A &middot; level 1 &middot; held code spans: 0</p>
+    <div class="tones" role="group" aria-label="Tone buttons A to K and Z">
+      <button type="button" data-tone="a">A</button>
+      <button type="button" data-tone="b">B</button>
+      <button type="button" data-tone="c">C</button>
+      <button type="button" data-tone="d">D</button>
+      <button type="button" data-tone="e">E</button>
+      <button type="button" data-tone="f">F</button>
+      <button type="button" data-tone="g">G</button>
+      <button type="button" data-tone="h">H</button>
+      <button type="button" data-tone="i">I</button>
+      <button type="button" data-tone="j">J</button>
+      <button type="button" data-tone="k">K</button>
+      <button type="button" data-tone="z">Z &middot; clear held</button>
+    </div>
+    <p class="honest">Tones A to Z are frequency levels (A=1 to Z=26). Code between two tones is jumped over and never runs. Z destroys the held code between the tones. A tone shifts the color part of the next = code by (level &minus; 1) &times; 1024, wrapped inside the 24-bit color space.</p>
+  </section>
+
+  <section class="panel">
+    <h2>=call</h2>
+    <label>IP or host:
+      <input type="text" id="ipField" size="28" placeholder="192.168.1.10:8080">
+    </label>
+    <button type="button" id="callBtn">=call — send one POST packet</button>
+    <button type="button" id="saveIpBtn">Save IP on this device only</button>
+    <p id="callResult">No packet sent yet.</p>
+    <p class="honest">This sends one real browser POST carrying the = packet as data. A web page cannot send UDP, cannot transmit radio or gigahertz waves, and cannot make phone calls or texts without a carrier or host phone app. The real result or the real failure is shown above.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Log</h2>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <h2>What this page cannot do</h2>
+    <p>No gigahertz radio transmission. No UDP from a web page. No phone calls or texts without a carrier or host phone app. No finishing the count through every full-screen combination: there are far too many (see README.md). The page draws any number you name, and the shared counter keeps rising by the scheduled workflow.</p>
+  </section>
+</main>
+<script src="terminal.js"></script>
+</body>
+</html>

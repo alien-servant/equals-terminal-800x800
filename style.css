@@ -1,0 +1,74 @@
+/* Equals terminal: plain 2016-phone look. Flat colors, simple borders, no glow, no HDR. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #d9d9d9;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+header {
+  background: #3a3f44;
+  color: #fff;
+  padding: 10px 14px;
+}
+header h1 { margin: 0 0 4px; font-size: 20px; }
+header p { margin: 0; color: #cfcfcf; }
+main { padding: 12px 14px 30px; max-width: 1080px; }
+.panel {
+  background: #f2f2f2;
+  border: 1px solid #999;
+  padding: 10px;
+  margin: 0 0 12px;
+}
+.panel h2 { margin: 0 0 8px; font-size: 16px; }
+#yenLine { font-size: 18px; font-weight: bold; word-break: break-all; }
+.honest { color: #444; font-size: 13px; }
+label { display: inline-block; margin: 4px 8px 4px 0; }
+input[type="text"], input[type="number"] {
+  padding: 5px;
+  border: 1px solid #888;
+  background: #fff;
+  font-size: 14px;
+}
+button {
+  padding: 6px 10px;
+  margin: 3px 4px 3px 0;
+  border: 1px solid #666;
+  background: #e6e6e6;
+  color: #111;
+  font-size: 14px;
+  cursor: pointer;
+}
+button:active { background: #c9c9c9; }
+button.primary { background: #2f6db3; border-color: #1e4f85; color: #fff; }
+.tones button { min-width: 34px; }
+.tones button.active { background: #2f6db3; color: #fff; }
+#screen {
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  display: block;
+  background: #000;
+  border: 2px solid #333;
+  image-rendering: pixelated;
+}
+#viewport {
+  display: block;
+  background: #000;
+  border: 2px solid #333;
+  image-rendering: pixelated;
+}
+#log {
+  background: #fff;
+  border: 1px solid #999;
+  padding: 8px;
+  height: 150px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+}
+#pixelInfo { font-family: "Courier New", monospace; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #999; padding: 4px 8px; text-align: left; }
