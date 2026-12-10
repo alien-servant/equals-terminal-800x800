@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>= Terminal linked to the 12 Alien Data Centers — local copy only</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .center-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .center-table td, .center-table th { border: 1px solid #999; padding: 4px 8px; text-align: left; }
+  .center-table tr.changed-row td { background: #fff2b8; }
+  .swatch { display: inline-block; width: 34px; height: 22px; border: 1px solid #333; vertical-align: middle; }
+  #proofLine { font-weight: bold; word-break: break-all; }
+  .grid2 { display: flex; flex-wrap: wrap; gap: 12px; }
+  .grid2 .panel { flex: 1 1 320px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>= Terminal + 12 Alien Data Centers — linked, local copy only</h1>
+  <p>800 x 800 pixels &middot; 640,000 pixels &middot; 12 centers skip each other in blocks of 10,000,000 &middot; reads the live centers state first, falls back to a bundled copy.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>How the link works, plainly</h2>
+    <p>Each center owns every 12th block: center k owns blocks 12r + (k&minus;1). The centers' combined covered count is the offset above the terminal's skip number. Terminal number N = SKIP + combined. N is drawn with the terminal's own base-C pixel math, pixel 0 first. Stepping one center moves only that center's block and its own swatch; the other 11 centers are skipped. Full spec: LINK-SPEC.md in this folder.</p>
+    <p id="combinedLine">Combined covered: —</p>
+    <p id="syncLine">Centers state source: —</p>
+    <p class="honest">Live vs local, plainly: the centers' shared count moves only by their GitHub workflow every 5 minutes. This page reads a LOCAL copy of their state file. The number on this page does not move on its own. A web page cannot keep GitHub from closing anything, cannot transmit radio, and cannot make picture files by itself.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Centers — each one skips the other 11</h2>
+    <table class="center-table">
+      <thead><tr><th>Center</th><th>Block</th><th>Block range</th><th>Position</th><th>Done</th><th>Own number</th><th>Own print (swatch)</th></tr></thead>
+      <tbody id="centerRows"><tr><td colspan="7">Loading the local centers state…</td></tr></tbody>
+    </table>
+    <p id="proofLine">Step a center below and this line will list exactly which pixels changed.</p>
+    <div id="centerButtons"></div>
+    <button type="button" id="advanceAllBtn">Advance all 12 centers one workflow step</button>
+    <button type="button" id="resetBtn">Reset to the live centers state</button>
+    <p class="honest">“Next block (+12)” finishes the center's current block and jumps to its next owned block, skipping 11 blocks. “One workflow step” adds 300,000,000 inside that center's own blocks, rolling over with +12 exactly like the centers' advance_state.py. No step ever touches another center's block.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Screen — 800 x 800, drawn from the combined number</h2>
+      <canvas id="screen" width="800" height="800"></canvas>
+      <p id="pixelInfo">Pixel 0</p>
+      <p class="honest">Drawn in 40-row slices. In this demo range only the lowest pixels are non-zero, because the combined offset is far below C (1,528,823,808,000,000). Pixel 0 is the top-left pixel. Click the screen to move the cursor.</p>
+    </section>
+    <section class="panel">
+      <h2>Zoomed viewport</h2>
+      <label>Left x: <input type="number" id="vx" value="0" min="0" max="700"></label>
+      <label>Top y: <input type="number" id="vy" value="0" min="0" max="720"></label>
+      <button type="button" id="viewportBtn">Show 100 x 80 area at 4x</button>
+      <canvas id="viewport" width="400" height="320"></canvas>
+      <h2>= controls (same parser and combo math as the terminal)</h2>
+      <p>Type a = line and press Enter or Run. <code>=01</code>, <code>=0101</code>, <code>=run 10</code>, <code>=pixel 500</code>, <code>=color 255</code>, <code>=texture 5</code>, <code>=set 500 255 5</code>, <code>=clear</code>. Tones in a line are read by the terminal's tone reader; held code never runs. <code>=call</code> is NOT in this demo — it lives on the = terminal page.</p>
+      <label>= line:
+        <input type="text" id="eqInput" size="40" placeholder="=01">
+      </label>
+      <button type="button" class="primary" id="runEq">Run = line</button>
+      <p class="honest">= lines here change only this demo screen. They do not change the centers state file.</p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Log</h2>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <section class="panel">
+    <h2>What this page cannot do</h2>
+    <p>No gigahertz radio transmission. No UDP from a web page. No phone calls or texts without a carrier or host phone app. No finishing the full-screen count. This page does not write to GitHub, does not start the centers' workflow, and does not change the real centers state. It only reads the local copy in this folder and draws from it.</p>
+  </section>
+</main>
+<script src="linked-terminal.js"></script>
+<script src="linked-demo.js"></script>
+</body>
+</html>
